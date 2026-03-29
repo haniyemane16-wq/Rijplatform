@@ -44,7 +44,6 @@ const subjectIcons: Record<string, string> = {
 export default async function VoortgangPage() {
   const progress = await getProgress();
 
-  const totalQuestions = progress.reduce((s, p) => s + Number(p.total_questions), 0);
   const totalCorrect = progress.reduce((s, p) => s + Number(p.correct_answers), 0);
   const totalAnswered = progress.reduce((s, p) => s + Number(p.answered), 0);
   const overallPct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
